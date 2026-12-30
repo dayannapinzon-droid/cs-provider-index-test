@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>How to read contour lines on a topographic map</title>
+    <meta name="description" content="Learn to spot ridges, valleys, saddles and steep ground on a topographic map by reading the shape and spacing of its contour lines."/>
+    <meta name="keywords" content="reading contour lines, topographic map basics, ridges and valleys, map saddle feature, slope steepness on maps"/>
+    <link rel="canonical" href="https://dayannapinzon-droid.github.io/cs-provider-index-test/how-to-read-contour-lines-on-a-topographic-map.html">
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content="How to read contour lines on a topographic map"/>
+    <meta property="og:description" content="Learn to spot ridges, valleys, saddles and steep ground on a topographic map by reading the shape and spacing of its contour lines."/>
+    <meta property="og:site_name" content="The Tidy Workbench"/>
+    <meta property="og:url" content="https://dayannapinzon-droid.github.io/cs-provider-index-test/how-to-read-contour-lines-on-a-topographic-map.html"/>
+    <meta name="robots" content="index, follow"/>
+    <link href="https://storage.googleapis.com/sa-firebase-assets/o/global/css/output.css" rel="stylesheet">
+    <link href="https://storage.googleapis.com/sa-firebase-assets/o/global/css/extra.css" rel="stylesheet">
+    <style>
+        /* Local Business Specific Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            padding: 0 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            position: relative;
+            z-index: 0;
+        }
+        /* Ensure navbar always stays on top */
+        header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 9999 !important;
+        }
+        /* Add margins to main container */
+        #__next {
+            margin: 4px 0;
+            max-width: 100%;
+            width: 100%;
+
+        }
+        .main-content {
+            margin: 0;
+            max-width: 100%;
+            width: 100%;
+            padding-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+        @media (min-width: 640px) {
+            body {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            body {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+        @media (min-width: 1280px) {
+            body {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        /* Fix for fixed navbar - add scroll padding to all anchor targets */
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+        /* Prevent content overlap */
+        .content-section {
+            position: relative;
+            overflow: visible;
+            clear: both;
+            display: block;
+            width: 100%;
+            z-index: 1;
+            margin: 4px 0 !important;
+        }
+        /* Ensure proper spacing between sections */
+        .content-section + .content-section {
+            margin-top: 0;
+            padding-top: 0;
+        }
+        /* Prevent any negative margins */
+        * {
+            box-sizing: border-box;
+        }
+        /* Override the above for header to keep it fixed */
+        header,
+        .header-section,
+        header nav {
+            box-sizing: border-box;
+        }
+        /* Ensure containers don't overflow */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            overflow: visible;
+            position: relative;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        /* Ensure max-width containers have proper margins */
+        .max-w-7xl,
+        .max-w-4xl {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Hero section right side image container */
+        .hero-image-wrapper {
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        @media (min-width: 640px) {
+            .hero-image-wrapper {
+                padding: 1.5rem;
+                margin: 1.5rem 0;
+            }
+        }
+        @media (min-width: 768px) {
+            .hero-image-wrapper {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-image-wrapper {
+                padding: 2.5rem;
+                margin: 2.5rem 0;
+            }
+        }
+        .hero-image-container {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            position: relative;
+            display: block;
+            padding: 0.5rem;
+        }
+        @media (min-width: 768px) {
+            .hero-image-container {
+                padding: 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-image-container {
+                padding: 1.5rem;
+            }
+        }
+        /* Show the FULL hero image (no crop) — width:100% + height:auto at its natural aspect. The old
+           min-height + object-fit:cover forced a tall box and cropped the image on every screen. */
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        @media (min-width: 768px) {
+            .hero-image-container {
+                max-width: 100%;
+            }
+            .hero-image-container img {
+                min-height: 0;
+                max-height: none;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-image-container img {
+                min-height: 0;
+                max-height: none;
+            }
+        }
+        /* Prevent text overflow in descriptions */
+        p {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+        /* Navbar height fix and z-index - merged with earlier header declaration */
+        .cid-local-business {
+            height: auto;
+            min-height: 80px;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 9999 !important;
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+        }
+        /* Ensure navbar nav and container don't interfere */
+        .cid-local-business nav,
+        .cid-local-business .container {
+            position: relative;
+            z-index: 1;
+        }
+        /* Ensure footer is below navbar */
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .content-section[id] {
+                scroll-margin-top: 90px;
+            }
+            #bannerSection {
+                margin: 80px 10px 0 10px !important;
+                padding-top: 2rem !important;
+            }
+            .cid-local-business {
+                min-height: 70px;
+            }
+            header {
+                min-height: 70px;
+            }
+        }
+        /* Button container for responsive layout - always vertical */
+        .local-btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 85%;
+        }
+        @media (min-width: 640px) {
+            .local-btn-container {
+                gap: 0.5rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .local-btn-container {
+                gap: 0.5rem
+            }
+        }
+        .local-cta {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+            width: 100%;
+        }
+        /* On phones the "📞 Call Now: <phone>" string can't fit on one line, and the base
+           white-space:nowrap forbade wrapping — so the number overran the button's content box and was
+           clipped mid-digit. Below 640px let it wrap and reclaim the 32px side padding. */
+        @media (max-width: 639px) {
+            .local-cta {
+                white-space: normal;
+                padding: 14px 16px;
+                overflow-wrap: break-word;
+            }
+        }
+        @media (min-width: 640px) {
+            .local-cta {
+                font-size: 1.125rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .local-cta {
+                font-size: 1.125rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .local-cta {
+                font-size: 1.25rem;
+            }
+        }
+        .local-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden; /* clips the full-bleed top image so only the card's corners round */
+            padding: 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 0;
+        }
+        .service-card img {
+            flex-shrink: 0;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+            border-bottom: 1px solid #e5e7eb; /* separate the image from the text below */
+            margin-bottom: 1.5rem; /* space between the image and the heading */
+        }
+        .service-card .cs-section-text {
+            position: relative;
+            transition: max-height 0.4s ease;
+        }
+        /* The generated copy wraps each sentence in its own <p> AND puts a <br> between them, which
+           double-spaces the paragraphs. Drop the redundant <br> and use one tidy paragraph margin. */
+        .service-card .cs-section-text p {
+            margin: 0 0 0.6rem;
+            padding: 0; /* the wrapper div supplies the 28px padding; the generic .service-card p rule
+                           otherwise adds 28px bottom padding to every paragraph = the double gap */
+        }
+        .service-card .cs-section-text.cs-clamped {
+            max-height: 9em;
+            overflow: hidden;
+        }
+        .service-card .cs-section-text.cs-clamped::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2.5em;
+            background: linear-gradient(rgba(255, 255, 255, 0), #ffffff);
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .service-card.cs-expanded .cs-section-text.cs-clamped::after {
+            opacity: 0;
+        }
+        .service-card .cs-readmore-btn {
+            display: block;
+            margin-top: 0.5rem;
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .service-card .cs-readmore-btn[hidden] {
+            display: none;
+        }
+        .service-card h3 {
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+        .service-card p {
+            padding: 0 28px 28px;
+        }
+        .service-card h3 {
+            flex-shrink: 0;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .service-card p {
+            flex-grow: 1;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: auto;
+            margin-bottom: 0;
+            display: block;
+        }
+        /* Ensure video section has proper aspect ratio */
+        .video-wrapper {
+            width: 100%;
+            max-width: 100%;
+            position: relative;
+            display: block;
+            overflow: hidden;
+        }
+        .video-wrapper > div {
+            position: relative;
+            width: 100%;
+            display: block;
+        }
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+        }
+        /* Ensure grid doesn't cause overlap */
+        .grid {
+            display: grid;
+            width: 100%;
+            /* minmax(min(100%, 300px), 1fr): a flat 300px floor overflows viewports narrower than
+               300px + container padding (e.g. 320px phones clipped the card's right 12px). min(100%,300px)
+               drops the floor to the container width when it's below 300px, so the card never overflows,
+               while keeping the 300px preferred width whenever there's room. */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        }
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .activeCard .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .panel-body {
+            display: none;
+        }
+        .activeCard .panel-body {
+            display: block;
+        }
+        .panel-title {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            width: 100%;
+        }
+        .panel-title:hover {
+            opacity: 0.8;
+        }
+        .panel-title h3 {
+            margin: 0;
+            padding-right: 20px;
+        }
+        /* Footer specific styles */
+        #footerSection {
+            width: 100%;
+            margin-top: 0;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+        @media (min-width: 768px) {
+            #footerSection {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+        #footerSection .container {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #footerSection .grid {
+            align-items: start;
+            justify-items: start;
+        }
+        #footerSection h5 {
+            margin-bottom: 1rem;
+            display: block;
+        }
+        #footerSection ul {
+            width: 100%;
+        }
+        #footerSection li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        #footerSection .border-t {
+            margin-top: 2rem;
+            padding-top: 2rem;
+        }
+        @media (max-width: 640px) {
+            #footerSection .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            #footerSection {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+        }
+    </style>
+<style>
+        /* text-3xl and the responsive (md:/lg:) text utilities are purged from the shared
+           output.css, so section titles using them collapse to the tiny inherited size. Pin them
+           to 2.25rem (text-4xl) to match the Standard Authority template, whose titles use the
+           surviving text-4xl/text-5xl utilities. */
+        h2[class*="text-3xl"] {
+            font-size: 2.25rem !important;
+            line-height: 1.15 !important;
+        }
+
+        /* py-16/20/24 section-spacing utilities are also purged from output.css, so the CTA and
+           location sections lose their vertical padding and the heading hugs the top. Restore
+           comfortable spacing (Standard Authority keeps pt-10/pb-10, which survive). */
+        #contactSection,
+        #locationSection {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+        /* Location/map section sits in the tight .content-section rhythm here, so give the map
+           extra breathing room below it before the CTA. */
+        #locationSection {
+            padding-bottom: 5rem !important;
+        }
+
+        /* The shared extra.css paints ALL headings with a navy gradient via
+           -webkit-text-fill-color: transparent, which makes each heading's own `color` invisible.
+           The builder recolors headings by var-izing that `color` (#FF6B35 -> var(--cs-primary)),
+           so the transparent fill must be released for content headings — otherwise the brand
+           color never shows. Footer h5s are intentionally excluded (they stay light on dark). */
+        main h1,
+        main h2,
+        main h3 {
+            background: none !important;
+            -webkit-text-fill-color: currentColor !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+        }
+    </style>
+    <style>.panel-body{display:block!important;max-height:none!important;opacity:1!important}</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read contour lines on a topographic map", "description": "Learn to spot ridges, valleys, saddles and steep ground on a topographic map by reading the shape and spacing of its contour lines.", "mainEntityOfPage": "https://dayannapinzon-droid.github.io/cs-provider-index-test/how-to-read-contour-lines-on-a-topographic-map.html", "articleSection": "hiking, camping and outdoor gear", "publisher": {"@type": "Organization", "name": "The Tidy Workbench"}}</script>
+</head>
+<body>
+<div id="__next">
+    <main class="overflow-hidden main-content" style="width: 100%; position: relative;">
+        <section id="bannerSection" class="bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] content-section" style="padding: 4rem 0 3rem;">
+            <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+                <p style="color: #555; margin-bottom: 1rem;">The Tidy Workbench</p>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6" style="color: #2F6FEB; line-height: 1.2;">How to read contour lines on a topographic map</h1>
+                <p class="text-xl leading-relaxed" style="color: #333; line-height: 1.6; max-width: 760px;">A contour line joins points of equal height above a reference level, usually mean sea level. Walk along one and you neither climb nor descend. Taken together, these lines describe the shape of the ground, and a few patterns cover most of what a hiker needs. Before reading any shapes, find the contour interval in the map legend. It gives the vertical distance between neighbouring lines, often in metres or feet, and it changes how you interpret everything else.</p>
+            </div>
+        </section>
+        <section id="servicesSection" data-cs-section="services" class="bg-white content-section" style="padding: 3rem 0 4rem;">
+            <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-12">
+                    <div class="service-card" style="margin-bottom: 0;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' width='800' height='450' role='img' aria-label='Start by working out which way is uphill'><rect width='800' height='450' fill='%23e8eef9'/><text x='50%' y='50%' fill='%232F6FEB' font-family='Helvetica,Arial,sans-serif' font-size='40' text-anchor='middle' dominant-baseline='middle'>Start by working out which way is uphill</text></svg>" alt="Start by working out which way is uphill"/>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4" style="color: #1a1a1a; margin-bottom: 1rem; display: block;">Start by working out which way is uphill</h3>
+                        <div style="padding: 0 28px 28px; flex-grow: 1;">
+                            <p class="opacity-80 text-base md:text-lg leading-relaxed" style="line-height: 1.7; overflow-wrap: break-word;">Shapes mean little until you know which side of a line is higher. Look for index contours, the thicker lines that are commonly every fifth line. Elevation figures are printed along them. Find two different figures and you know the direction of climb between them. With a 10 metre interval, for example, index lines every fifth contour sit 50 metres apart in height.
+
+If no number is nearby, use other clues. Spot heights mark summits and other points. Streams run downhill, and small channels join into larger ones as they descend. Lakes occupy low ground. Small closed rings usually mark hilltops. On some maps, the printed contour numbers are also oriented so that their tops face uphill, but check the legend or compare two values before relying on this. Once uphill is settled, trace a short line across several contours with your finger and say whether you are rising or falling.</p>
+                        </div>
+                    </div>
+                    <div class="service-card" style="margin-bottom: 0;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' width='800' height='450' role='img' aria-label='Tell ridges from valleys by their points'><rect width='800' height='450' fill='%23e9f2ec'/><text x='50%' y='50%' fill='%232d7a4f' font-family='Helvetica,Arial,sans-serif' font-size='40' text-anchor='middle' dominant-baseline='middle'>Tell ridges from valleys by their points</text></svg>" alt="Tell ridges from valleys by their points"/>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4" style="color: #1a1a1a; margin-bottom: 1rem; display: block;">Tell ridges from valleys by their points</h3>
+                        <div style="padding: 0 28px 28px; flex-grow: 1;">
+                            <p class="opacity-80 text-base md:text-lg leading-relaxed" style="line-height: 1.7; overflow-wrap: break-word;">Ridges and valleys both appear as a stack of V or U shapes, so the outline alone can fool you. The difference is which way the bends point. In a valley, gully or stream bed, the contours bend toward higher ground: the tip of each V points uphill. On a ridge or spur, the bends point toward lower ground, with each tip aimed downhill.
+
+A blue stream line running through the tips confirms a valley, but many gullies are dry and have no blue line. In that case, check the heights. Move from the middle of the shape out to either side. If the ground rises on both sides, you are in a valley. If it falls away on both sides, you are on a ridge. Sharp V shapes often suggest a narrow, incised gully or a crisp crest. Broad U shapes suggest a rounded spur or a wider valley floor.</p>
+                        </div>
+                    </div>
+                    <div class="service-card" style="margin-bottom: 0;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' width='800' height='450' role='img' aria-label='Find saddles summits and hollows'><rect width='800' height='450' fill='%23f6eee8'/><text x='50%' y='50%' fill='%23a3541b' font-family='Helvetica,Arial,sans-serif' font-size='40' text-anchor='middle' dominant-baseline='middle'>Find saddles summits and hollows</text></svg>" alt="Find saddles, summits and hollows"/>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4" style="color: #1a1a1a; margin-bottom: 1rem; display: block;">Find saddles, summits and hollows</h3>
+                        <div style="padding: 0 28px 28px; flex-grow: 1;">
+                            <p class="opacity-80 text-base md:text-lg leading-relaxed" style="line-height: 1.7; overflow-wrap: break-word;">A saddle is a low point along a ridge between two higher areas. On the map, look for two sets of closed or nearly closed contours, one for each high point, with a pinched, hourglass-shaped gap between them. From the middle of that gap, the ground climbs in two opposite directions and drops in the other two. Saddles are often natural crossing places, though one can still have steep or craggy sides, so check the contours on both approaches.
+
+A summit appears as the innermost closed ring of a set. Its true top lies somewhat higher than that line, but by less than one contour interval. A closed ring can also surround a hollow. Cartographers usually mark these depression contours with short ticks, called hachures, pointing inward and downhill. Small knolls or dips lower or shallower than the interval may not show at all.</p>
+                        </div>
+                    </div>
+                    <div class="service-card" style="margin-bottom: 0;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' width='800' height='450' role='img' aria-label='Judge steepness from the line spacing'><rect width='800' height='450' fill='%23f1ebf7'/><text x='50%' y='50%' fill='%236b3fa0' font-family='Helvetica,Arial,sans-serif' font-size='40' text-anchor='middle' dominant-baseline='middle'>Judge steepness from the line spacing</text></svg>" alt="Judge steepness from the line spacing"/>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4" style="color: #1a1a1a; margin-bottom: 1rem; display: block;">Judge steepness from the line spacing</h3>
+                        <div style="padding: 0 28px 28px; flex-grow: 1;">
+                            <p class="opacity-80 text-base md:text-lg leading-relaxed" style="line-height: 1.7; overflow-wrap: break-word;">Closely packed contours mean steep ground, and widely spaced ones mean gentle ground. You can put a figure on it. On a 1:25,000 map, 1 millimetre represents 25 metres on the ground. If the interval is 10 metres and neighbouring lines are 1 millimetre apart, the slope rises 10 metres in 25, a 40 percent gradient or about 22 degrees. At 2 millimetres apart, it is 20 percent, or about 11 degrees. For a steadier estimate, measure across five intervals and divide.
+
+Changes in spacing also reveal profile. Lines that crowd together higher up indicate a concave slope that steepens as you climb. Lines crowded lower down indicate a convex slope, where the steep part may be hidden from someone looking down from above. Where contours merge or give way to rock symbols, expect crags or cliffs and consult the legend.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="faqSection" data-cs-section="faq" class="bg-white content-section" style="padding: 3rem 0;">
+            <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8" style="color: #2F6FEB;">Questions</h2>
+                <div itemscope="itemscope" itemtype="https://schema.org/FAQPage" class="space-y-4 md:space-y-5">
+                    <div class="border-2 border-gray-200 rounded-xl p-5 md:p-6 lg:p-8 transition-all duration-200 hover:border-gray-300" itemscope="itemscope" itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 10px;">
+                            <div class="card-header" role="tab">
+                                <button class="panel-title flex items-center justify-between w-full text-left" onclick="this.closest('.border-2').classList.toggle('activeCard')">
+                                    <h3 class="text-lg md:text-xl lg:text-xl font-bold pr-4" itemprop="name" style="color: #1a1a1a;">Can a cliff be missing from the contour lines?</h3>
+                                    <svg class="chevron-icon transition-transform duration-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; min-width: 24px; height: 24px; fill: #666;">
+                                        <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="panel-body mt-4 md:mt-5 opacity-80" itemscope="itemscope" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <div itemprop="text">
+                                    <p class="text-base md:text-lg leading-relaxed" style="color: #666;">Yes. A rock step shorter than the contour interval can fall between two lines and leave little sign. With a 20 metre interval, a drop of several metres may be invisible. Check rock symbols, use a larger-scale map if available, and judge the ground as you reach it.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-gray-200 rounded-xl p-5 md:p-6 lg:p-8 transition-all duration-200 hover:border-gray-300" itemscope="itemscope" itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 10px;">
+                            <div class="card-header" role="tab">
+                                <button class="panel-title flex items-center justify-between w-full text-left" onclick="this.closest('.border-2').classList.toggle('activeCard')">
+                                    <h3 class="text-lg md:text-xl lg:text-xl font-bold pr-4" itemprop="name" style="color: #1a1a1a;">Do contour lines ever cross each other?</h3>
+                                    <svg class="chevron-icon transition-transform duration-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; min-width: 24px; height: 24px; fill: #666;">
+                                        <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="panel-body mt-4 md:mt-5 opacity-80" itemscope="itemscope" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <div itemprop="text">
+                                    <p class="text-base md:text-lg leading-relaxed" style="color: #666;">Normally they do not, because one point on the ground has one elevation. An overhang is the rare exception in real terrain, and maps usually show such places with cliff or rock symbols instead. On very steep faces, lines may run so close that they appear to merge.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-gray-200 rounded-xl p-5 md:p-6 lg:p-8 transition-all duration-200 hover:border-gray-300" itemscope="itemscope" itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 10px;">
+                            <div class="card-header" role="tab">
+                                <button class="panel-title flex items-center justify-between w-full text-left" onclick="this.closest('.border-2').classList.toggle('activeCard')">
+                                    <h3 class="text-lg md:text-xl lg:text-xl font-bold pr-4" itemprop="name" style="color: #1a1a1a;">How is total climb on a route calculated from contours?</h3>
+                                    <svg class="chevron-icon transition-transform duration-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; min-width: 24px; height: 24px; fill: #666;">
+                                        <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="panel-body mt-4 md:mt-5 opacity-80" itemscope="itemscope" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <div itemprop="text">
+                                    <p class="text-base md:text-lg leading-relaxed" style="color: #666;">Follow the route and count each contour crossed while going uphill, then multiply by the interval. Fifteen uphill crossings at 10 metres gives about 150 metres of ascent. Count separate climbs individually, because subtracting the starting height from the finishing height misses the ups and downs between them.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-gray-200 rounded-xl p-5 md:p-6 lg:p-8 transition-all duration-200 hover:border-gray-300" itemscope="itemscope" itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 10px;">
+                            <div class="card-header" role="tab">
+                                <button class="panel-title flex items-center justify-between w-full text-left" onclick="this.closest('.border-2').classList.toggle('activeCard')">
+                                    <h3 class="text-lg md:text-xl lg:text-xl font-bold pr-4" itemprop="name" style="color: #1a1a1a;">How can I practise matching contours to real ground?</h3>
+                                    <svg class="chevron-icon transition-transform duration-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; min-width: 24px; height: 24px; fill: #666;">
+                                        <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="panel-body mt-4 md:mt-5 opacity-80" itemscope="itemscope" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <div itemprop="text">
+                                    <p class="text-base md:text-lg leading-relaxed" style="color: #666;">Choose a familiar, open hill with clear paths. Turn the map so its features line up with the landscape, using a compass if needed. Pick one visible spur, gully or saddle and find it on the map. Then reverse the exercise: choose a map shape and locate it outdoors.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-gray-200 rounded-xl p-5 md:p-6 lg:p-8 transition-all duration-200 hover:border-gray-300" itemscope="itemscope" itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 10px;">
+                            <div class="card-header" role="tab">
+                                <button class="panel-title flex items-center justify-between w-full text-left" onclick="this.closest('.border-2').classList.toggle('activeCard')">
+                                    <h3 class="text-lg md:text-xl lg:text-xl font-bold pr-4" itemprop="name" style="color: #1a1a1a;">Why do two maps of the same hill look different?</h3>
+                                    <svg class="chevron-icon transition-transform duration-300 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 24px; min-width: 24px; height: 24px; fill: #666;">
+                                        <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="panel-body mt-4 md:mt-5 opacity-80" itemscope="itemscope" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <div itemprop="text">
+                                    <p class="text-base md:text-lg leading-relaxed" style="color: #666;">They may use different scales, contour intervals or survey data. A 5 metre interval shows small features that a 20 metre interval can smooth away, and it also puts more lines on the same slope. Always check scale and interval before comparing how crowded the contours look.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                </div>
+                <p class="text-base md:text-lg leading-relaxed" style="color: #333; margin-top: 2rem;">On your next walk, check the interval, establish which way is uphill, then read the bends and spacing. Before setting off, pick out one ridge, one valley and one steep section along your route. Comparing those predictions with the ground underfoot will quickly show you what each pattern looks like in three dimensions.</p>
+            </div>
+        </section>
+    </main>
+    <footer style="background-color: #2F3E57; color: #fff; padding: 2rem;"><p>The Tidy Workbench</p></footer>
+</div>
+</body>
+</html>
